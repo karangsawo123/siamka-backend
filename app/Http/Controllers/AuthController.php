@@ -11,10 +11,11 @@ class AuthController extends Controller
 {
     // 🔑 LOGIN
     public function login(Request $request)
-    {
+{
+    try {
         $user = User::where('email', $request->email)->first();
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
+        if (!$user || !\Hash::check($request->password, $user->password)) {
             return response()->json(['message' => 'Email atau password salah'], 401);
         }
 
@@ -25,7 +26,13 @@ class AuthController extends Controller
             'token' => $token,
             'user' => $user
         ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'message' => 'Server Hogwarts sedang bermasalah, coba beberapa saat lagi.'
+        ], 500);
     }
+}
+
 
     // 🚪 LOGOUT
     public function logout(Request $request)
