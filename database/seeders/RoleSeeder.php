@@ -20,3 +20,4 @@ class RoleSeeder extends Seeder
     ]);
 }
 }
+
